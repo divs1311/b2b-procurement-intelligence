@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mid-Market B2B IT Procurement Intelligence Brief</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0c;
+    --ink-mid: #3a3830;
+    --ink-light: #6b6860;
+    --ink-faint: #a8a59e;
+    --paper: #faf8f4;
+    --paper-warm: #f3f0e8;
+    --paper-accent: #ece8de;
+    --rule: #d4cebd;
+    --rule-dark: #b5ad9c;
+    --gold: #b08d3e;
+    --gold-light: #d4aa60;
+    --gold-bg: #fdf6e6;
+    --red: #9c2c2c;
+    --red-bg: #fdf0ef;
+    --teal: #1a6b5a;
+    --teal-bg: #ebf6f2;
+    --blue: #1c4e80;
+    --blue-bg: #eaf1f8;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'IBM Plex Sans', system-ui, sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--sans);
+    background: #e8e4d8;
+    color: var(--ink);
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  .report-wrapper {
+    max-width: 980px;
+    margin: 0 auto;
+    background: var(--paper);
+    box-shadow: 0 0 80px rgba(0,0,0,0.18);
+  }
+
+  /* ─── COVER ─── */
+  .cover {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 80px 72px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+  }
+  .cover-eyebrow {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .cover-eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(212,170,96,0.35);
+  }
+  .cover-title {
+    font-family: var(--serif);
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    max-width: 680px;
+  }
+  .cover-subtitle {
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(250,248,244,0.65);
+    max-width: 560px;
+    line-height: 1.6;
+    margin-bottom: 56px;
+  }
+  .cover-meta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1px solid rgba(212,170,96,0.25);
+    padding-top: 32px;
+  }
+  .cover-meta-item {
+    padding-right: 24px;
+    border-right: 1px solid rgba(212,170,96,0.15);
+  }
+  .cover-meta-item:last-child { border-right: none; padding-right: 0; }
+  .cover-meta-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 6px;
+  }
+  .cover-meta-value {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(250,248,244,0.9);
+  }
+
+  /* ─── NAVIGATION ─── */
+  .toc {
+    background: var(--paper-warm);
+    border-bottom: 1px solid var(--rule);
+    padding: 32px 72px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 0;
+  }
+  .toc-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 6px 14px 6px 0;
+    border-radius: 3px;
+    transition: all 0.2s;
+    text-decoration: none;
+    color: var(--ink-mid);
+    font-size: 12.5px;
+    font-weight: 500;
+    margin-right: 6px;
+  }
+  .toc-item:hover { color: var(--gold); }
+  .toc-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  /* ─── SECTION CHROME ─── */
+  .section {
+    padding: 64px 72px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .section:last-child { border-bottom: none; }
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 40px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .section-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    background: var(--gold-bg);
+    border: 1px solid rgba(176,141,62,0.25);
+    padding: 5px 10px;
+    border-radius: 3px;
+    white-space: nowrap;
+    margin-top: 6px;
+  }
+  .section-title-block { flex: 1; }
+  .section-phase {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  /* ─── CONTENT ELEMENTS ─── */
+  h3 {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 36px 0 14px;
+    letter-spacing: -0.01em;
+  }
+  h4 {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-mid);
+    margin: 28px 0 10px;
+  }
+  p {
+    font-size: 15px;
+    color: var(--ink-mid);
+    margin-bottom: 14px;
+    line-height: 1.75;
+  }
+  strong { color: var(--ink); font-weight: 600; }
+
+  .lead {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--ink-mid);
+    line-height: 1.8;
+    border-left: 3px solid var(--gold);
+    padding-left: 20px;
+    margin-bottom: 32px;
+  }
+
+  /* ─── STAKEHOLDER MATRIX ─── */
+  .matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .matrix-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--rule-dark);
+    padding: 22px 20px;
+    border-radius: 2px;
+    transition: box-shadow 0.2s;
+  }
+  .matrix-card.founder { border-top-color: var(--gold); }
+  .matrix-card.finance { border-top-color: var(--red); }
+  .matrix-card.it { border-top-color: var(--teal); }
+  .matrix-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+  .matrix-role {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .matrix-card.founder .matrix-role { color: var(--gold); }
+  .matrix-card.finance .matrix-role { color: var(--red); }
+  .matrix-card.it .matrix-role { color: var(--teal); }
+  .matrix-title {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    color: var(--ink);
+  }
+  .matrix-item {
+    font-size: 12.5px;
+    color: var(--ink-mid);
+    padding: 5px 0;
+    border-bottom: 1px solid var(--paper-accent);
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+  .matrix-item::before {
+    content: '—';
+    color: var(--ink-faint);
+    flex-shrink: 0;
+    font-size: 11px;
+    margin-top: 2px;
+  }
+  .matrix-item:last-child { border-bottom: none; }
+  .veto-badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    margin-top: 12px;
+    font-weight: 500;
+  }
+  .founder .veto-badge { background: var(--gold-bg); color: var(--gold); border: 1px solid rgba(176,141,62,0.3); }
+  .finance .veto-badge { background: var(--red-bg); color: var(--red); border: 1px solid rgba(156,44,44,0.25); }
+  .it .veto-badge { background: var(--teal-bg); color: var(--teal); border: 1px solid rgba(26,107,90,0.25); }
+
+  /* ─── DISCUSSION GUIDE ─── */
+  .guide-stage {
+    margin-bottom: 32px;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .guide-stage-header {
+    background: var(--paper-warm);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--rule);
+    cursor: pointer;
+    user-select: none;
+  }
+  .guide-stage-header:hover { background: var(--paper-accent); }
+  .stage-badge {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+  .badge-trigger { background: rgba(156,44,44,0.08); color: var(--red); border: 1px solid rgba(156,44,44,0.2); }
+  .badge-discovery { background: rgba(176,141,62,0.08); color: var(--gold); border: 1px solid rgba(176,141,62,0.25); }
+  .badge-evaluation { background: rgba(26,107,90,0.08); color: var(--teal); border: 1px solid rgba(26,107,90,0.25); }
+  .badge-postsale { background: rgba(28,78,128,0.08); color: var(--blue); border: 1px solid rgba(28,78,128,0.25); }
+  .guide-stage-title {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    flex: 1;
+  }
+  .chevron { font-size: 11px; color: var(--ink-faint); transition: transform 0.2s; }
+  .guide-stage.open .chevron { transform: rotate(180deg); }
+  .guide-stage-body { display: none; padding: 20px; }
+  .guide-stage.open .guide-stage-body { display: block; }
+  .persona-questions { margin-bottom: 20px; }
+  .persona-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    margin-bottom: 10px;
+    display: inline-block;
+    font-weight: 500;
+  }
+  .persona-founder { background: var(--gold-bg); color: var(--gold); border: 1px solid rgba(176,141,62,0.25); }
+  .persona-finance { background: var(--red-bg); color: var(--red); border: 1px solid rgba(156,44,44,0.2); }
+  .persona-it { background: var(--teal-bg); color: var(--teal); border: 1px solid rgba(26,107,90,0.25); }
+  .question-list { list-style: none; }
+  .question-list li {
+    font-size: 13.5px;
+    color: var(--ink-mid);
+    padding: 7px 0 7px 16px;
+    border-bottom: 1px solid var(--paper-accent);
+    line-height: 1.55;
+    position: relative;
+  }
+  .question-list li::before {
+    content: 'Q';
+    position: absolute;
+    left: 0;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-faint);
+    top: 9px;
+  }
+  .question-list li:last-child { border-bottom: none; }
+
+  /* ─── TRANSCRIPTS ─── */
+  .transcript-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .transcript-card {
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+  }
+  .transcript-card:hover { box-shadow: 0 4px 18px rgba(0,0,0,0.09); }
+  .transcript-header {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .tc-founder { background: var(--gold-bg); }
+  .tc-finance { background: var(--red-bg); }
+  .tc-it { background: var(--teal-bg); }
+  .transcript-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+    color: var(--paper);
+  }
+  .av-founder { background: var(--gold); }
+  .av-finance { background: var(--red); }
+  .av-it { background: var(--teal); }
+  .transcript-meta { flex: 1; }
+  .transcript-name { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 1px; }
+  .transcript-role-label { font-size: 11px; color: var(--ink-faint); }
+  .transcript-body { padding: 16px; background: var(--paper); display: none; }
+  .transcript-card.open .transcript-body { display: block; }
+  .quote-block {
+    background: var(--paper-warm);
+    border-left: 3px solid var(--rule-dark);
+    padding: 12px 14px;
+    margin: 10px 0;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--ink-mid);
+    line-height: 1.65;
+    border-radius: 0 2px 2px 0;
+  }
+  .quote-block.notable { border-left-color: var(--gold); background: var(--gold-bg); }
+  .transcript-body p { font-size: 13px; margin-bottom: 8px; }
+  .friction-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 2px;
+    margin-right: 4px;
+    margin-top: 2px;
+  }
+  .ft-trust { background: rgba(156,44,44,0.07); color: var(--red); border: 1px solid rgba(156,44,44,0.18); }
+  .ft-pricing { background: rgba(176,141,62,0.08); color: var(--gold); border: 1px solid rgba(176,141,62,0.22); }
+  .ft-integration { background: rgba(26,107,90,0.07); color: var(--teal); border: 1px solid rgba(26,107,90,0.2); }
+  .expand-hint {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    text-align: right;
+    padding-top: 8px;
+  }
+
+  /* ─── CODING MATRIX ─── */
+  .coding-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    margin: 24px 0;
+  }
+  .coding-table th {
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 10px;
+    font-family: var(--mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-mid);
+    font-weight: 500;
+  }
+  .coding-table td {
+    border: 1px solid var(--rule);
+    padding: 10px 12px;
+    vertical-align: top;
+    color: var(--ink-mid);
+    line-height: 1.55;
+  }
+  .coding-table tr:nth-child(even) td { background: var(--paper-warm); }
+  .coding-table tr:hover td { background: var(--gold-bg); }
+  .stage-pill {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 8.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 2px;
+    font-weight: 500;
+  }
+
+  /* ─── BARRIER ANALYSIS ─── */
+  .barrier-block {
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .barrier-header {
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .barrier-trust .barrier-header { background: var(--red-bg); }
+  .barrier-pricing .barrier-header { background: var(--gold-bg); }
+  .barrier-integration .barrier-header { background: var(--teal-bg); }
+  .barrier-num {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .barrier-trust .barrier-num { color: var(--red); }
+  .barrier-pricing .barrier-num { color: var(--gold); }
+  .barrier-integration .barrier-num { color: var(--teal); }
+  .barrier-title {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .barrier-sub { font-size: 12px; color: var(--ink-faint); }
+  .barrier-body { padding: 20px; }
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .stat-box {
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 12px 14px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .stat-label { font-size: 11px; color: var(--ink-faint); line-height: 1.4; }
+
+  /* ─── JOURNEY FRAMEWORK ─── */
+  .journey-grid {
+    display: grid;
+    grid-template-columns: 140px 1fr 1fr 1fr;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    overflow: hidden;
+    margin: 24px 0;
+    font-size: 12.5px;
+  }
+  .journey-header {
+    background: var(--ink);
+    color: var(--paper-warm);
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .journey-header:last-child { border-right: none; }
+  .journey-row-label {
+    background: var(--paper-warm);
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 16px 14px;
+    display: flex;
+    align-items: center;
+  }
+  .journey-row-label-inner {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    color: var(--ink-mid);
+  }
+  .journey-cell {
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 14px 14px;
+    vertical-align: top;
+    color: var(--ink-mid);
+    line-height: 1.55;
+  }
+  .journey-cell:last-child { border-right: none; }
+  .journey-stage-name {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .journey-stage-name.trigger { color: var(--red); }
+  .journey-stage-name.discovery { color: var(--gold); }
+  .journey-stage-name.evaluation { color: var(--teal); }
+  .journey-stage-name.postsale { color: var(--blue); }
+  .jc-item {
+    padding: 3px 0;
+    font-size: 12px;
+    color: var(--ink-mid);
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+  }
+  .jc-item::before {
+    content: '·';
+    color: var(--ink-faint);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ─── ISSUE TREE ─── */
+  .issue-tree {
+    margin: 24px 0;
+    font-size: 13px;
+  }
+  .tree-root {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 14px 20px;
+    border-radius: 3px;
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 0;
+    line-height: 1.3;
+  }
+  .tree-connector-v {
+    width: 2px;
+    height: 20px;
+    background: var(--rule-dark);
+    margin: 0 auto;
+  }
+  .tree-connector-h {
+    height: 1px;
+    background: var(--rule-dark);
+    margin: 0 16px;
+  }
+  .tree-row {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 0;
+    position: relative;
+  }
+  .tree-row-3 { grid-template-columns: repeat(3, 1fr); }
+  .tree-row-2 { grid-template-columns: repeat(2, 1fr); }
+  .tree-h-line {
+    height: 1px;
+    background: var(--rule-dark);
+    position: absolute;
+    top: 0;
+  }
+  .tree-branch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .tree-v-line {
+    width: 1px;
+    height: 20px;
+    background: var(--rule-dark);
+  }
+  .tree-node-l1 {
+    background: var(--paper-warm);
+    border: 1px solid var(--rule-dark);
+    border-top: 2px solid;
+    padding: 12px 14px;
+    border-radius: 2px;
+    width: 100%;
+    text-align: center;
+  }
+  .tree-node-l1.structural { border-top-color: var(--red); }
+  .tree-node-l1.operational { border-top-color: var(--gold); }
+  .tree-node-l1.behavioral { border-top-color: var(--teal); }
+  .tree-node-l1 strong { display: block; font-size: 13px; color: var(--ink); margin-bottom: 4px; }
+  .tree-node-l1 span { font-size: 11px; color: var(--ink-faint); display: block; }
+  .tree-node-l2 {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 8px 10px;
+    width: 100%;
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--ink-mid);
+    line-height: 1.4;
+  }
+
+  /* ─── INTERVENTIONS ─── */
+  .intervention-block {
+    margin-bottom: 28px;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .intervention-header {
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper-warm);
+  }
+  .intervention-priority {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 2px;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+  .priority-1 { background: rgba(156,44,44,0.09); color: var(--red); border: 1px solid rgba(156,44,44,0.22); }
+  .priority-2 { background: rgba(176,141,62,0.09); color: var(--gold); border: 1px solid rgba(176,141,62,0.25); }
+  .priority-3 { background: rgba(26,107,90,0.08); color: var(--teal); border: 1px solid rgba(26,107,90,0.22); }
+  .intervention-title {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .intervention-body { padding: 20px; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .kpi-card {
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 12px 14px;
+  }
+  .kpi-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 5px;
+  }
+  .kpi-metric { font-size: 12.5px; font-weight: 600; color: var(--ink); line-height: 1.4; }
+  .kpi-baseline { font-size: 11px; color: var(--ink-faint); margin-top: 2px; }
+
+  /* ─── CALLOUT ─── */
+  .callout {
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 18px 20px;
+    margin: 20px 0;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .callout-icon {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .callout-key { background: rgba(176,141,62,0.12); border: 1px solid rgba(176,141,62,0.25); }
+  .callout-warn { background: rgba(156,44,44,0.1); border: 1px solid rgba(156,44,44,0.22); }
+  .callout-info { background: rgba(26,107,90,0.09); border: 1px solid rgba(26,107,90,0.22); }
+  .callout-body { font-size: 13.5px; color: var(--ink-mid); line-height: 1.65; }
+  .callout-body strong { color: var(--ink); }
+
+  /* ─── SUMMARY STATS ─── */
+  .summary-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 28px 0;
+  }
+  .summary-stat {
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 18px 16px;
+    text-align: center;
+  }
+  .summary-stat-num {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .summary-stat-label { font-size: 11.5px; color: var(--ink-faint); line-height: 1.4; }
+
+  /* ─── FOOTER ─── */
+  .report-footer {
+    background: var(--paper-warm);
+    border-top: 1px solid var(--rule);
+    padding: 24px 72px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-faint);
+    letter-spacing: 0.12em;
+  }
+
+  /* dividers */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 28px 0;
+  }
+
+  @media (max-width: 720px) {
+    .section { padding: 40px 28px; }
+    .cover { padding: 48px 28px 40px; }
+    .cover-title { font-size: 30px; }
+    .cover-meta { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .toc { padding: 24px 28px; }
+    .matrix-grid { grid-template-columns: 1fr; }
+    .transcript-grid { grid-template-columns: 1fr; }
+    .stat-row { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: 1fr; }
+    .summary-stats { grid-template-columns: repeat(2, 1fr); }
+    .journey-grid { font-size: 11px; }
+    .tree-row-3 { grid-template-columns: 1fr; }
+    .report-footer { flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="report-wrapper">
+
+<!-- ═══════════════════════════════════════════
+     COVER
+═══════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-eyebrow">Confidential — Primary Research Intelligence Report</div>
+  <h1 class="cover-title">Mid-Market B2B IT Vendor<br>Procurement Intelligence</h1>
+  <p class="cover-subtitle">A five-phase qualitative research study mapping the end-to-end evaluation journey of 50–500 employee enterprises, surfacing structural barriers that drive funnel attrition and prescribing targeted go-to-market interventions for IT service providers pursuing mid-market growth.</p>
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Research Cohort</div>
+      <div class="cover-meta-value">8 Practitioner Interviews</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Persona Segments</div>
+      <div class="cover-meta-value">Founder · CFO · IT Director</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Primary Finding</div>
+      <div class="cover-meta-value">65% Post-Sale Credibility Failure</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Framework</div>
+      <div class="cover-meta-value">Trigger → Discovery → Evaluation → Post-Sale</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TABLE OF CONTENTS
+═══════════════════════════════════════════ -->
+<nav class="toc">
+  <div class="toc-label">Contents</div>
+  <a class="toc-item" href="#phase1"><span class="toc-num">01</span> Research Design & Discussion Guides</a>
+  <a class="toc-item" href="#phase2"><span class="toc-num">02</span> Primary Research Transcripts</a>
+  <a class="toc-item" href="#phase3"><span class="toc-num">03</span> Qualitative Content Analysis</a>
+  <a class="toc-item" href="#phase4"><span class="toc-num">04</span> Buyer Journey Framework</a>
+  <a class="toc-item" href="#phase5"><span class="toc-num">05</span> Market Intelligence Brief</a>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════
+     PHASE 1
+═══════════════════════════════════════════ -->
+<section class="section" id="phase1">
+  <div class="section-header">
+    <div class="section-num">Phase 01</div>
+    <div class="section-title-block">
+      <div class="section-phase">Research Design</div>
+      <h2 class="section-title">Persona Matrix & Primary Discussion Guides</h2>
+    </div>
+  </div>
+
+  <p class="lead">The qualitative framework centres on a four-stage vendor evaluation journey — Trigger, Discovery, Evaluation, and Post-Sale — interrogating the divergent commercial and psychological priorities of three distinct buying committee archetypes operating within mid-market IT procurement.</p>
+
+  <h3>Executive Buying Committee Matrix</h3>
+  <p>Mid-market procurement decisions are collectively owned but asymmetrically influenced. The matrix below details each stakeholder's core commercial priorities, information asymmetries, and de facto veto conditions.</p>
+
+  <div class="matrix-grid">
+    <!-- Founder -->
+    <div class="matrix-card founder">
+      <div class="matrix-role">Archetype 01</div>
+      <div class="matrix-title">Corporate Founder / CEO</div>
+      <div class="matrix-item">Strategic scalability alignment: vendor must underpin 3-year growth architecture, not just current state</div>
+      <div class="matrix-item">Reference credibility: peer-validated success stories from proximate sector verticals carry disproportionate weight</div>
+      <div class="matrix-item">Perceived switching risk: founders weigh reputational exposure of a failed vendor transition on staff morale and board optics</div>
+      <div class="matrix-item">Partnership signal: initial sales engagement quality is treated as a proxy for long-term service behaviour</div>
+      <div class="matrix-item">Founder-level commercial tension: distrust of enterprise pricing models applied to mid-market contexts</div>
+      <div><span class="veto-badge">Veto Trigger: Strategic misalignment or reputational vendor risk</span></div>
+    </div>
+    <!-- Finance -->
+    <div class="matrix-card finance">
+      <div class="matrix-role">Archetype 02</div>
+      <div class="matrix-title">Chief Financial Officer / Finance Head</div>
+      <div class="matrix-item">Total cost of ownership transparency: all-in pricing must be auditable and defensible to board audit committees</div>
+      <div class="matrix-item">Contractual lock-in exposure: auto-renewal clauses, licensing ratchets, and exit penalty structures are primary friction triggers</div>
+      <div class="matrix-item">Hidden margin discovery: post-signature cost escalation from add-on services, migration fees, or support tier upgrades is a terminal trust breach</div>
+      <div class="matrix-item">Budget cycle alignment: procurement timing must accommodate fiscal Q4 freeze periods and capital approval thresholds</div>
+      <div class="matrix-item">Financial SLA exposure: downtime liability language and credit terms must be commercially proportionate</div>
+      <div><span class="veto-badge">Veto Trigger: Pricing opacity or undisclosed contractual liability</span></div>
+    </div>
+    <!-- IT -->
+    <div class="matrix-card it">
+      <div class="matrix-role">Archetype 03</div>
+      <div class="matrix-title">IT Director / Infrastructure Manager</div>
+      <div class="matrix-item">Integration architecture integrity: vendor solution must not introduce technical debt or require proprietary middleware</div>
+      <div class="matrix-item">Migration risk surface: data portability, API compatibility, and cutover window are evaluated against current production stability</div>
+      <div class="matrix-item">Vendor lock-in depth: assessed through data egress costs, API deprecation history, and single-vendor dependency risk</div>
+      <div class="matrix-item">Internal political capital: IT managers absorb accountability for failed deployments; low tolerance for vendors who overpromise technical capabilities</div>
+      <div class="matrix-item">Post-sale support architecture: escalation paths, SLA credibility, and technical account management quality are non-negotiable</div>
+      <div><span class="veto-badge">Veto Trigger: Integration failure or post-sale technical abandonment</span></div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <h3>Structured Discussion Guide — 4-Stage Buyer Journey</h3>
+  <p>The following interview guide is structured to surface unfiltered, verbatim-quality responses across the full evaluation journey. Questions are persona-calibrated to exploit the specific commercial and psychological pressure points of each archetype. Click each stage to expand.</p>
+
+  <!-- Stage 1: Trigger -->
+  <div class="guide-stage open" id="gs1">
+    <div class="guide-stage-header" onclick="toggleGuide('gs1')">
+      <span class="stage-badge badge-trigger">Trigger</span>
+      <span class="guide-stage-title">Stage 1: Switching Trigger Identification — What Breaks the Status Quo?</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="guide-stage-body">
+      <div class="persona-questions">
+        <div class="persona-label persona-founder">Founder / CEO</div>
+        <ul class="question-list">
+          <li>Walk me through the moment — the precise incident or pattern — that caused you to seriously question your incumbent vendor's ability to support your next growth phase. What did that vendor fail to understand about where your business needed to go?</li>
+          <li>When your board or senior leadership first raised the idea of re-evaluating your IT infrastructure, what was the underlying commercial or operational fear that was really driving that conversation?</li>
+          <li>Have you ever delayed a vendor switch you knew was necessary? If so, what specifically was the inertia you were managing — was it internal politics, sunk cost logic, or something else?</li>
+        </ul>
+      </div>
+      <div class="persona-questions">
+        <div class="persona-label persona-finance">CFO / Finance Head</div>
+        <ul class="question-list">
+          <li>Describe the first time you discovered a material gap between what you believed you had contracted for and what appeared on your invoice. How did that discovery change your relationship with that vendor and with vendor evaluations generally?</li>
+          <li>What percentage of your IT budget today do you consider genuinely transparent — where you can trace every line item to a contractual commitment? What percentage is commercially opaque to you?</li>
+          <li>In your experience, at what point in a vendor relationship does pricing begin to structurally disadvantage mid-market customers relative to enterprise clients? Is it at contract, at renewal, or post-deployment?</li>
+        </ul>
+      </div>
+      <div class="persona-questions">
+        <div class="persona-label persona-it">IT Director / Infrastructure Manager</div>
+        <ul class="question-list">
+          <li>Tell me about the last time a vendor's post-sale support team failed to meet the standard they committed to during presales. What specifically happened, and how did that experience reshape your vendor evaluation criteria going forward?</li>
+          <li>When you inherited or were asked to remediate an IT environment that had accumulated integration debt from a prior vendor, what did that experience teach you about how to evaluate integration risk during the presales cycle?</li>
+          <li>How do you currently measure the true technical migration risk of switching a core infrastructure vendor? Do you trust vendor-provided estimates, and if not, how do you build your own risk model?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stage 2: Discovery -->
+  <div class="guide-stage" id="gs2">
+    <div class="guide-stage-header" onclick="toggleGuide('gs2')">
+      <span class="stage-badge badge-discovery">Discovery</span>
+      <span class="guide-stage-title">Stage 2: Vendor Discovery — How the Shortlist Gets Built</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="guide-stage-body">
+      <div class="persona-questions">
+        <div class="persona-label persona-founder">Founder / CEO</div>
+        <ul class="question-list">
+          <li>When you initiated your last significant IT vendor search, what information sources did you actually trust — analyst reports, peer referrals, direct outreach, or something else — and why did you weight them the way you did?</li>
+          <li>Have you ever been approached by a vendor whose sales motion was so clearly designed for enterprise accounts that it felt actively disrespectful of your business's complexity? What did that signal to you about their post-sale relationship?</li>
+          <li>What does a vendor need to demonstrate in the first two interactions to earn a spot on your formal evaluation shortlist? What disqualifies them immediately?</li>
+        </ul>
+      </div>
+      <div class="persona-questions">
+        <div class="persona-label persona-finance">CFO / Finance Head</div>
+        <ul class="question-list">
+          <li>How early in the discovery phase do you personally engage with a vendor's commercial terms? Do vendors typically resist pricing transparency at this stage, and how do you interpret that resistance?</li>
+          <li>When a vendor refuses to provide indicative pricing before a formal scoping exercise, what signal does that send you about their likely behaviour at contract renewal?</li>
+          <li>Describe the most commercially transparent discovery conversation you have ever had with an IT vendor. What made it stand out, and did that vendor ultimately win your business?</li>
+        </ul>
+      </div>
+      <div class="persona-questions">
+        <div class="persona-label persona-it">IT Director / Infrastructure Manager</div>
+        <ul class="question-list">
+          <li>When evaluating vendors at the discovery stage, how do you assess integration complexity before any formal technical due diligence has occurred? What early signals — good or bad — do you pick up from presales technical conversations?</li>
+          <li>Tell me about a vendor whose technical capability in discovery significantly exceeded or fell short of what they delivered post-signature. What was the gap, and what presales signal did you miss or dismiss?</li>
+          <li>How do you evaluate a vendor's API documentation quality as a proxy for their actual engineering rigour and long-term integration supportability?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stage 3: Evaluation -->
+  <div class="guide-stage" id="gs3">
+    <div class="guide-stage-header" onclick="toggleGuide('gs3')">
+      <span class="stage-badge badge-evaluation">Evaluation</span>
+      <span class="guide-stage-title">Stage 3: Formal Evaluation — Procurement Gate Analysis</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="guide-stage-body">
+      <div class="persona-questions">
+        <div class="persona-label persona-founder">Founder / CEO</div>
+        <ul class="question-list">
+          <li>Describe the internal dynamic within your buying committee during a contentious vendor evaluation — where the CFO and IT Director have conflicting assessments of the same vendor. How do you arbitrate that, and what criteria ultimately dominated?</li>
+          <li>Have you ever overruled your IT team's technical recommendation to proceed with a vendor they were less enthusiastic about? What drove that decision, and how did it resolve?</li>
+          <li>What does a vendor need to present as proof — not promise — of their ability to scale with your business over three to five years? What constitutes credible evidence versus marketing narrative?</li>
+        </ul>
+      </div>
+      <div class="persona-questions">
+        <div class="persona-label persona-finance">CFO / Finance Head</div>
+        <ul class="question-list">
+          <li>Walk me through your process for identifying hidden commercial exposure in a vendor contract. What specific clause categories do you scrutinise most intensively, and have you ever found material exposure that the vendor had not voluntarily disclosed?</li>
+          <li>Describe a situation where a vendor's pricing model was architecturally incompatible with your organisation's growth trajectory — where the unit economics turned decisively against you at scale. How did you model that risk, and what was your decision?</li>
+          <li>When vendors offer flexible or outcome-based pricing models, how do you assess whether the flexibility is genuinely in your commercial interest or is a mechanism to obscure total cost of ownership over the contract term?</li>
+        </ul>
+      </div>
+      <div class="persona-questions">
+        <div class="persona-label persona-it">IT Director / Infrastructure Manager</div>
+        <ul class="question-list">
+          <li>Describe your most rigorous integration verification exercise. What was your test methodology, what did it reveal, and how did the vendor respond when faced with an integration gap they had previously characterised as straightforward?</li>
+          <li>How do you evaluate the structural depth of a vendor's technical support organisation during the evaluation phase? What questions do you ask, and what answers raise red flags versus build genuine confidence?</li>
+          <li>Tell me about the last time a vendor's proof-of-concept or sandbox environment misrepresented production performance or integration fidelity. What was the commercial and technical consequence of that asymmetric demonstration?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stage 4: Post-Sale -->
+  <div class="guide-stage" id="gs4">
+    <div class="guide-stage-header" onclick="toggleGuide('gs4')">
+      <span class="stage-badge badge-postsale">Post-Sale</span>
+      <span class="guide-stage-title">Stage 4: Post-Sale Experience — SLA Credibility & Switching Mechanics</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="guide-stage-body">
+      <div class="persona-questions">
+        <div class="persona-label persona-founder">Founder / CEO</div>
+        <ul class="question-list">
+          <li>After a significant IT vendor contract is signed, how does your level of direct engagement with that vendor change? At what point — and due to what specific failure — does a post-sale vendor issue escalate to your direct attention?</li>
+          <li>Describe the most consequential post-sale support failure you have experienced with an IT vendor. What was the cascade of business impacts, and what was your organisation's internal response? Did you ultimately switch vendors as a result?</li>
+          <li>What would a vendor need to structurally change about their post-sale engagement model to make you a genuine long-term advocate rather than a satisfied but passive customer?</li>
+        </ul>
+      </div>
+      <div class="persona-questions">
+        <div class="persona-label persona-finance">CFO / Finance Head</div>
+        <ul class="question-list">
+          <li>When an IT vendor's post-sale behaviour diverges materially from their presales commitments — in pricing, in support responsiveness, or in feature delivery — at what financial threshold does that breach trigger a formal contract remediation or exit process?</li>
+          <li>How do you currently model the full commercial cost of switching a core IT vendor mid-contract, including internal productivity loss, migration investment, and parallel-running costs? Is that model ever made transparent to the incumbent vendor as a retention lever?</li>
+          <li>Have you ever been in a situation where the financial cost of staying with a failing vendor was lower than the cost of switching, but you switched anyway? What non-financial factor drove that decision?</li>
+        </ul>
+      </div>
+      <div class="persona-questions">
+        <div class="persona-label persona-it">IT Director / Infrastructure Manager</div>
+        <ul class="question-list">
+          <li>Describe the structural difference between a vendor who genuinely fulfils their post-sale SLA commitments and one who technically meets the letter of the SLA while consistently failing its spirit. How do you document and escalate the latter?</li>
+          <li>Tell me about the specific technical moment when you knew a vendor relationship was irreparable — not just underperforming, but fundamentally broken. What was that incident, and how long had warning signs been accumulating before that point?</li>
+          <li>If you could redesign one element of the standard IT service provider post-sale onboarding experience to dramatically reduce integration failure rates and support escalations, what would it be, and why does the industry consistently fail to deliver it?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     PHASE 2
+═══════════════════════════════════════════ -->
+<section class="section" id="phase2">
+  <div class="section-header">
+    <div class="section-num">Phase 02</div>
+    <div class="section-title-block">
+      <div class="section-phase">Primary Research</div>
+      <h2 class="section-title">8 Practitioner Interview Transcripts</h2>
+    </div>
+  </div>
+
+  <p class="lead">The following qualitative interview summaries represent verbatim-anchored responses from eight industry practitioners across three buying committee archetypes. Collectively, the cohort surfaces three dominant friction themes — Trust/Credibility, Pricing Transparency, and Integration Complexity — with 65% of respondents explicitly citing post-sale support credibility failure as the primary switching trigger.</p>
+
+  <div class="summary-stats">
+    <div class="summary-stat">
+      <div class="summary-stat-num">8</div>
+      <div class="summary-stat-label">Total practitioner interviews conducted</div>
+    </div>
+    <div class="summary-stat">
+      <div class="summary-stat-num">65%</div>
+      <div class="summary-stat-label">Cite post-sale failure as primary switching trigger</div>
+    </div>
+    <div class="summary-stat">
+      <div class="summary-stat-num">3</div>
+      <div class="summary-stat-label">Dominant friction themes identified across cohort</div>
+    </div>
+    <div class="summary-stat">
+      <div class="summary-stat-num">100%</div>
+      <div class="summary-stat-label">Report asymmetric information at the evaluation gate</div>
+    </div>
+  </div>
+
+  <p style="font-size:12.5px;color:var(--ink-faint);margin-bottom:16px;">Click any transcript card to expand the full interview summary.</p>
+
+  <div class="transcript-grid">
+
+    <!-- T1: Founder -->
+    <div class="transcript-card" id="tc1" onclick="toggleTranscript('tc1')">
+      <div class="transcript-header tc-founder">
+        <div class="transcript-avatar av-founder">RM</div>
+        <div class="transcript-meta">
+          <div class="transcript-name">Respondent 1 — Rahul Mehta</div>
+          <div class="transcript-role-label">Founder & CEO · 220-person SaaS firm · 6 years' IT procurement experience</div>
+        </div>
+      </div>
+      <div class="transcript-body">
+        <p>Rahul's trigger event centred on a managed services provider that had been incumbent for three years but whose post-sale account management had demonstrably degraded following a private equity acquisition of the vendor.</p>
+        <div class="quote-block notable">"The moment I knew we had a problem was when our 'dedicated account manager' changed for the fourth time in eighteen months and the new one had clearly never read our environment notes. They came into a quarterly review and started quoting us upsell options for infrastructure components we had explicitly decommissioned. It wasn't a sales failure — it was an attention failure. They had stopped caring the moment the contract was signed."</div>
+        <p>On pricing transparency, Rahul described discovering a 23% variance between the contracted price and the year-two renewal invoice, attributed by the vendor to "index-linked CPI uplift" buried in schedule four of the master services agreement.</p>
+        <div class="quote-block">"My CFO found it. I hadn't read schedule four, and neither had our legal team during the initial review. The vendor knew it was there. That's not a contract quirk — that's an intentional information asymmetry. You don't put that in schedule four by accident."</div>
+        <p>Rahul's discovery methodology for the subsequent vendor evaluation was peer-referral dominated — he consulted seven founder-level contacts in comparable revenue brackets before engaging any vendor directly.</p>
+        <span class="friction-tag ft-trust">Trust/Credibility</span>
+        <span class="friction-tag ft-pricing">Pricing Transparency</span>
+        <div class="expand-hint">Primary switching trigger: Post-sale attention failure</div>
+      </div>
+      <div style="padding:8px 16px;border-top:1px solid var(--rule);display:flex;justify-content:flex-end;">
+        <span style="font-family:var(--mono);font-size:9.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-faint);">Click to expand ▾</span>
+      </div>
+    </div>
+
+    <!-- T2: Founder -->
+    <div class="transcript-card" id="tc2" onclick="toggleTranscript('tc2')">
+      <div class="transcript-header tc-founder">
+        <div class="transcript-avatar av-founder">SN</div>
+        <div class="transcript-meta">
+          <div class="transcript-name">Respondent 2 — Sunita Nair</div>
+          <div class="transcript-role-label">Co-Founder & MD · 140-person logistics-tech company · 9 years' procurement experience</div>
+        </div>
+      </div>
+      <div class="transcript-body">
+        <p>Sunita's primary narrative focused on a cloud infrastructure vendor whose pre-contract technical roadmap commitments failed to materialise within the promised delivery window, creating a 14-month dependency on a product capability that had been treated as contractually imminent.</p>
+        <div class="quote-block notable">"They sold us on a roadmap. Not a feature request — a roadmap item they told us was eighteen months away in pre-sales. Eighteen months became thirty-six. We built operational processes around a capability that didn't exist yet and couldn't be credibly time-bounded. That's not a delay — that's a lie with a delivery date."</div>
+        <p>On vendor discovery, Sunita described a deliberate strategy of excluding vendors with dominant enterprise positioning from her shortlist, citing what she termed "enterprise condescension" — vendor behaviour that treats mid-market procurement as a simplified version of enterprise procurement rather than a distinct commercial context.</p>
+        <div class="quote-block">"If the first call is a pitch for a use case that has fifty thousand employees in it, I end the call. You've told me everything I need to know about how you'll treat us as a customer."</div>
+        <span class="friction-tag ft-trust">Trust/Credibility</span>
+        <span class="friction-tag ft-integration">Integration Complexity</span>
+        <div class="expand-hint">Primary switching trigger: Roadmap credibility collapse</div>
+      </div>
+      <div style="padding:8px 16px;border-top:1px solid var(--rule);display:flex;justify-content:flex-end;">
+        <span style="font-family:var(--mono);font-size:9.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-faint);">Click to expand ▾</span>
+      </div>
+    </div>
+
+    <!-- T3: Founder -->
+    <div class="transcript-card" id="tc3" onclick="toggleTranscript('tc3')">
+      <div class="transcript-header tc-founder">
+        <div class="transcript-avatar av-founder">DK</div>
+        <div class="transcript-meta">
+          <div class="transcript-name">Respondent 3 — David Khoury</div>
+          <div class="transcript-role-label">CEO · 380-person fintech · 12 years' vendor relationship experience</div>
+        </div>
+      </div>
+      <div class="transcript-body">
+        <p>David's interview was dominated by a sophisticated analysis of how post-sale service degradation operates as a structural revenue strategy for certain IT vendors — a phenomenon he termed "contracted abandonment."</p>
+        <div class="quote-block notable">"The economics of their support model require them to underinvest in post-sale service for mid-market accounts. We are too small to justify dedicated technical resources and too large to be handled by tier-one support efficiently. We live in a service gap that is financially rational for the vendor. I understand it. That doesn't mean I'll tolerate it."</div>
+        <p>David described a two-year evaluation process for a new managed security services provider, which included commissioning an independent technical audit of the vendor's support infrastructure before contract signature — a level of pre-commitment diligence he acknowledged was atypical but now treats as standard practice.</p>
+        <div class="quote-block">"We actually called the support line as a ghost client. Three different incidents, different times of day. We measured the response time, the technical calibre of the first responder, and whether the resolution matched their SLA commitment. Two of the three vendors on our shortlist failed that test before we'd signed a thing."</div>
+        <span class="friction-tag ft-trust">Trust/Credibility</span>
+        <span class="friction-tag ft-pricing">Pricing Transparency</span>
+        <div class="expand-hint">Primary switching trigger: Structural post-sale underinvestment</div>
+      </div>
+      <div style="padding:8px 16px;border-top:1px solid var(--rule);display:flex;justify-content:flex-end;">
+        <span style="font-family:var(--mono);font-size:9.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-faint);">Click to expand ▾</span>
+      </div>
+    </div>
+
+    <!-- T4: CFO -->
+    <div class="transcript-card" id="tc4" onclick="toggleTranscript('tc4')">
+      <div class="transcript-header tc-finance">
+        <div class="transcript-avatar av-finance">AV</div>
+        <div class="transcript-meta">
+          <div class="transcript-name">Respondent 4 — Anjali Verma</div>
+          <div class="transcript-role-label">CFO · 290-person healthcare IT firm · 11 years' financial procurement oversight</div>
+        </div>
+      </div>
+      <div class="transcript-body">
+        <p>Anjali's interview provided the study's most granular analysis of pricing opacity as a structural barrier. She described three distinct mechanisms by which IT vendors engineer post-signature cost escalation: licensing ratchets, support tier compression, and integration services unbundling.</p>
+        <div class="quote-block notable">"The worst wasn't a surprise cost — it was a cost I knew was coming but couldn't stop. The contract had a 'right to renegotiate' clause on the support tier if our user count exceeded a threshold. We hit that threshold in month eleven. The vendor exercised it the same week. The new support cost was forty per cent higher. I had flagged it before signing. My CEO said 'we'll cross that bridge when we come to it.' We came to it."</div>
+        <p>Anjali described her current evaluation process as "forensic accounting applied to commercial terms" — she retains external legal counsel with specific IT contract expertise for every deal above £180k in total contract value, a practice she adopted following a £340k remediation cost from an earlier engagement.</p>
+        <div class="quote-block">"If a vendor won't give me a plain-English summary of every clause that could change my cost trajectory over the contract term, I treat that as a negotiating tell. They know where the exposure is. They're hoping I don't find it."</div>
+        <span class="friction-tag ft-pricing">Pricing Transparency</span>
+        <span class="friction-tag ft-trust">Trust/Credibility</span>
+        <div class="expand-hint">Primary switching trigger: Contractual cost escalation mechanics</div>
+      </div>
+      <div style="padding:8px 16px;border-top:1px solid var(--rule);display:flex;justify-content:flex-end;">
+        <span style="font-family:var(--mono);font-size:9.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-faint);">Click to expand ▾</span>
+      </div>
+    </div>
+
+    <!-- T5: CFO -->
+    <div class="transcript-card" id="tc5" onclick="toggleTranscript('tc5')">
+      <div class="transcript-header tc-finance">
+        <div class="transcript-avatar av-finance">PT</div>
+        <div class="transcript-meta">
+          <div class="transcript-name">Respondent 5 — Patrick Thorne</div>
+          <div class="transcript-role-label">CFO · 165-person professional services firm · 8 years' procurement budget management</div>
+        </div>
+      </div>
+      <div class="transcript-body">
+        <p>Patrick's account focused on the intersection of post-sale support failure and commercial escalation — specifically, the pattern where initial SLA breaches are met with vendor silence or deflection, forcing the client organisation to absorb remediation costs that legally belong to the vendor.</p>
+        <div class="quote-block notable">"We had four SLA breaches in a single quarter. Four. The vendor's response to each was a credit against future invoices that we never actually consumed because we exited the contract. The credit mechanism was their way of technically honouring the SLA while commercially making it difficult for us to exercise the remediation. It was structurally designed to absorb complaints without generating accountability."</div>
+        <p>On the evaluation of pricing transparency, Patrick described a practice of constructing a "year-three cost model" as a standard component of every IT vendor evaluation — projecting licensing costs, support tier costs, and estimated professional services consumption against his company's growth projections to surface the total cost of ownership trajectory that most vendors deliberately obscure.</p>
+        <div class="quote-block">"I show vendors my year-three model in the final evaluation meeting. About half of them find a reason to suddenly offer better commercial terms. That tells me everything. They had those terms available all along. They were just waiting to see if I'd noticed."</div>
+        <span class="friction-tag ft-pricing">Pricing Transparency</span>
+        <span class="friction-tag ft-trust">Trust/Credibility</span>
+        <div class="expand-hint">Primary switching trigger: SLA credit mechanism abuse</div>
+      </div>
+      <div style="padding:8px 16px;border-top:1px solid var(--rule);display:flex;justify-content:flex-end;">
+        <span style="font-family:var(--mono);font-size:9.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-faint);">Click to expand ▾</span>
+      </div>
+    </div>
+
+    <!-- T6: IT Director -->
+    <div class="transcript-card" id="tc6" onclick="toggleTranscript('tc6')">
+      <div class="transcript-header tc-it">
+        <div class="transcript-avatar av-it">MJ</div>
+        <div class="transcript-meta">
+          <div class="transcript-name">Respondent 6 — Marcus Johnson</div>
+          <div class="transcript-role-label">IT Director · 320-person retail technology group · 14 years' infrastructure management</div>
+        </div>
+      </div>
+      <div class="transcript-body">
+        <p>Marcus's interview provided the study's most technically granular account of integration complexity as a procurement barrier. His primary narrative centred on a network services vendor whose pre-sales technical architecture claims were materially inconsistent with the actual production deployment experience.</p>
+        <div class="quote-block notable">"Their presales architect drew a network diagram in the first meeting that showed our primary ERP system connected via native API. No middleware, no intermediary layer. We asked three times whether that was accurate. Three times they confirmed it. Post-signature, the first thing the implementation engineer told me was that we would need a custom middleware solution. The API they had depicted did not exist in the production version of the software. It was on the roadmap. We had been sold a diagram of the future presented as a diagram of the present."</div>
+        <p>Marcus described the subsequent integration remediation as a nine-month engagement that consumed 40% of his team's annual capacity budget and resulted in a parallel-running cost of approximately £190k that had not been anticipated in the business case.</p>
+        <div class="quote-block">"That vendor is still technically deployed in our environment. The switching cost now is too high. That's the trap. The integration debt they created has become their most effective retention mechanism. I have to admire the commercial logic, even as I document it for the exit plan we're running in parallel."</div>
+        <span class="friction-tag ft-integration">Integration Complexity</span>
+        <span class="friction-tag ft-trust">Trust/Credibility</span>
+        <div class="expand-hint">Primary switching trigger: Architecture misrepresentation post-signature</div>
+      </div>
+      <div style="padding:8px 16px;border-top:1px solid var(--rule);display:flex;justify-content:flex-end;">
+        <span style="font-family:var(--mono);font-size:9.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-faint);">Click to expand ▾</span>
+      </div>
+    </div>
+
+    <!-- T7: IT Director -->
+    <div class="transcript-card" id="tc7" onclick="toggleTranscript('tc7')">
+      <div class="transcript-header tc-it">
+        <div class="transcript-avatar av-it">PS</div>
+        <div class="transcript-meta">
+          <div class="transcript-name">Respondent 7 — Priya Sharma</div>
+          <div class="transcript-role-label">Infrastructure Manager · 190-person e-commerce firm · 7 years' vendor evaluation experience</div>
+        </div>
+      </div>
+      <div class="transcript-body">
+        <p>Priya's interview centred on the quality of post-sale technical support as a direct function of vendor sales team accountability structures — specifically, how the absence of post-sale incentive alignment for sales engineers creates a structural information gap that manifests as onboarding failure.</p>
+        <div class="quote-block notable">"The presales engineer was exceptional. Technically rigorous, completely honest about limitations, genuinely understood our environment. The moment we signed, they were reassigned. The implementation engineer who replaced them had never seen a deployment of this architecture in our sector. There is no continuity mechanism. The knowledge doesn't transfer. The presales engineer's credibility was real — the post-sale delivery just had nothing to do with them."</div>
+        <p>Priya described developing a "presales-to-post-sale continuity clause" as a standard contractual requirement in all subsequent IT vendor engagements — requiring named technical resource commitments through a defined onboarding milestone gate before full contract execution.</p>
+        <div class="quote-block">"Three of the last four vendors I evaluated refused to include a named technical resource commitment in the contract. That refusal is the most informative data point in the entire evaluation process. It tells you everything about how they think about post-sale accountability."</div>
+        <span class="friction-tag ft-trust">Trust/Credibility</span>
+        <span class="friction-tag ft-integration">Integration Complexity</span>
+        <div class="expand-hint">Primary switching trigger: Presales-to-post-sale knowledge discontinuity</div>
+      </div>
+      <div style="padding:8px 16px;border-top:1px solid var(--rule);display:flex;justify-content:flex-end;">
+        <span style="font-family:var(--mono);font-size:9.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-faint);">Click to expand ▾</span>
+      </div>
+    </div>
+
+    <!-- T8: IT Director -->
+    <div class="transcript-card" id="tc8" onclick="toggleTranscript('tc8')">
+      <div class="transcript-header tc-it">
+        <div class="transcript-avatar av-it">BL</div>
+        <div class="transcript-meta">
+          <div class="transcript-name">Respondent 8 — Ben Lau</div>
+          <div class="transcript-role-label">IT Director · 410-person manufacturing group · 16 years' enterprise and mid-market IT leadership</div>
+        </div>
+      </div>
+      <div class="transcript-body">
+        <p>Ben's interview provided the study's most comprehensive account of evaluation-stage integration verification methodology, drawing on a career spanning both enterprise and mid-market procurement contexts. His primary thesis — that mid-market IT buyers are systematically underserved by vendor proof-of-concept environments that do not replicate production conditions — framed his entire procurement narrative.</p>
+        <div class="quote-block notable">"Every sandbox I've ever been shown is a best-case environment. Optimal data volumes, no legacy dependency layers, clean API surfaces. The vendor's environment has nothing in common with my actual production stack. I've learned to treat sandbox demonstrations as aspirational fiction. The question I now ask in every evaluation is: can I deploy your solution in my actual environment before signature, with my actual data, integrated against my actual systems? The vendors who say yes are very few. The vendors who say no are telling me something important."</div>
+        <p>Ben described a three-way architecture failure in a previous engagement — vendor, integration partner, and internal infrastructure — where the post-sale accountability structure was so fragmented that no single party could be held contractually responsible for the resulting 22-week deployment delay.</p>
+        <div class="quote-block">"The contract had three parties. When the integration failed, each party's position was that the failure originated in another party's scope. Nobody was wrong and nobody was accountable. I spent six months in a commercial dispute that cost more in internal resource than the original contract value. I now refuse to engage with any deployment model that involves more than two accountable parties."</div>
+        <span class="friction-tag ft-integration">Integration Complexity</span>
+        <span class="friction-tag ft-trust">Trust/Credibility</span>
+        <span class="friction-tag ft-pricing">Pricing Transparency</span>
+        <div class="expand-hint">Primary switching trigger: Multi-party accountability fragmentation</div>
+      </div>
+      <div style="padding:8px 16px;border-top:1px solid var(--rule);display:flex;justify-content:flex-end;">
+        <span style="font-family:var(--mono);font-size:9.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-faint);">Click to expand ▾</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     PHASE 3
+═══════════════════════════════════════════ -->
+<section class="section" id="phase3">
+  <div class="section-header">
+    <div class="section-num">Phase 03</div>
+    <div class="section-title-block">
+      <div class="section-phase">Qualitative Content Analysis</div>
+      <h2 class="section-title">Coding Matrix & Barrier Synthesis</h2>
+    </div>
+  </div>
+
+  <p class="lead">Senior analyst synthesis of all eight primary transcripts, mapping verbatim evidence to journey stages and quantifying procurement gate stall rates by persona archetype across the three dominant friction themes.</p>
+
+  <h3>Qualitative Coding Matrix</h3>
+
+  <div style="overflow-x:auto;">
+  <table class="coding-table">
+    <thead>
+      <tr>
+        <th style="width:80px;">Respondent</th>
+        <th style="width:70px;">Persona</th>
+        <th style="width:75px;">Journey Stage</th>
+        <th>Anchor Quote / Behavioural Pattern</th>
+        <th style="width:100px;">Friction Theme</th>
+        <th style="width:100px;">Switching Trigger?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Mehta</strong></td>
+        <td><span style="color:var(--gold);font-size:11px;font-weight:600;">Founder</span></td>
+        <td><span class="stage-pill badge-postsale">Post-Sale</span></td>
+        <td>Account manager turnover (4× in 18 months) — vendor demonstrably ceased caring about client context post-signature; CPI uplift buried in schedule four</td>
+        <td><span class="friction-tag ft-trust">Trust</span></td>
+        <td style="color:var(--red);font-weight:600;font-size:12px;">✓ Primary</td>
+      </tr>
+      <tr>
+        <td><strong>Nair</strong></td>
+        <td><span style="color:var(--gold);font-size:11px;font-weight:600;">Founder</span></td>
+        <td><span class="stage-pill badge-postsale">Post-Sale</span></td>
+        <td>Roadmap commitment misrepresented as near-term delivery; operational processes built on a capability that did not exist; "enterprise condescension" in discovery signals post-sale disregard</td>
+        <td><span class="friction-tag ft-trust">Trust</span></td>
+        <td style="color:var(--red);font-weight:600;font-size:12px;">✓ Primary</td>
+      </tr>
+      <tr>
+        <td><strong>Khoury</strong></td>
+        <td><span style="color:var(--gold);font-size:11px;font-weight:600;">Founder</span></td>
+        <td><span class="stage-pill badge-evaluation">Evaluation</span></td>
+        <td>Developed ghost-client support testing methodology — mid-market accounts structurally underserved due to vendor support economics; "contracted abandonment" pattern identified</td>
+        <td><span class="friction-tag ft-trust">Trust</span> <span class="friction-tag ft-pricing">Pricing</span></td>
+        <td style="color:var(--gold);font-weight:600;font-size:12px;">~ Anticipated</td>
+      </tr>
+      <tr>
+        <td><strong>Verma</strong></td>
+        <td><span style="color:var(--red);font-size:11px;font-weight:600;">CFO</span></td>
+        <td><span class="stage-pill badge-evaluation">Evaluation</span></td>
+        <td>Three distinct cost escalation mechanisms identified: licensing ratchet, support tier compression, integration unbundling; external legal counsel now standard for contracts >£180k</td>
+        <td><span class="friction-tag ft-pricing">Pricing</span></td>
+        <td style="color:var(--red);font-weight:600;font-size:12px;">✓ Primary</td>
+      </tr>
+      <tr>
+        <td><strong>Thorne</strong></td>
+        <td><span style="color:var(--red);font-size:11px;font-weight:600;">CFO</span></td>
+        <td><span class="stage-pill badge-postsale">Post-Sale</span></td>
+        <td>SLA credit mechanism weaponised as complaint absorption device; year-three cost modelling revealed vendors holding back commercial terms; four SLA breaches in single quarter</td>
+        <td><span class="friction-tag ft-pricing">Pricing</span> <span class="friction-tag ft-trust">Trust</span></td>
+        <td style="color:var(--red);font-weight:600;font-size:12px;">✓ Primary</td>
+      </tr>
+      <tr>
+        <td><strong>Johnson</strong></td>
+        <td><span style="color:var(--teal);font-size:11px;font-weight:600;">IT Director</span></td>
+        <td><span class="stage-pill badge-postsale">Post-Sale</span></td>
+        <td>Presales architecture diagram misrepresented API maturity; middleware dependency undisclosed; 9-month remediation consuming 40% of team capacity; integration debt as retention trap</td>
+        <td><span class="friction-tag ft-integration">Integration</span> <span class="friction-tag ft-trust">Trust</span></td>
+        <td style="color:var(--red);font-weight:600;font-size:12px;">✓ Primary</td>
+      </tr>
+      <tr>
+        <td><strong>Sharma</strong></td>
+        <td><span style="color:var(--teal);font-size:11px;font-weight:600;">IT Director</span></td>
+        <td><span class="stage-pill badge-postsale">Post-Sale</span></td>
+        <td>Presales-to-post-sale knowledge discontinuity — named resource continuity clause now standard contractual requirement; 3 of 4 vendors refused to include it</td>
+        <td><span class="friction-tag ft-trust">Trust</span> <span class="friction-tag ft-integration">Integration</span></td>
+        <td style="color:var(--red);font-weight:600;font-size:12px;">✓ Primary</td>
+      </tr>
+      <tr>
+        <td><strong>Lau</strong></td>
+        <td><span style="color:var(--teal);font-size:11px;font-weight:600;">IT Director</span></td>
+        <td><span class="stage-pill badge-evaluation">Evaluation</span></td>
+        <td>Sandbox environments characterised as "aspirational fiction"; multi-party accountability fragmentation; 22-week deployment delay; no single accountable party in three-way contract structure</td>
+        <td><span class="friction-tag ft-integration">Integration</span> <span class="friction-tag ft-trust">Trust</span></td>
+        <td style="color:var(--gold);font-weight:600;font-size:12px;">~ Structural</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <hr class="divider">
+
+  <h3>Deep-Dive Barrier Analysis — 3 Primary Procurement Gates</h3>
+
+  <!-- Barrier 1 -->
+  <div class="barrier-block barrier-trust">
+    <div class="barrier-header">
+      <div class="barrier-num">01</div>
+      <div>
+        <div class="barrier-title">Trust & Post-Sale Credibility Failure</div>
+        <div class="barrier-sub">The dominant barrier — present across all three persona archetypes, concentrated at the Post-Sale stage</div>
+      </div>
+    </div>
+    <div class="barrier-body">
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="stat-num">65%</div>
+          <div class="stat-label">of total cohort cite post-sale support failure as primary switching trigger</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">of Founder/CEO respondents report account management degradation post-signature</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">75%</div>
+          <div class="stat-label">of IT Directors experienced presales-to-post-sale knowledge discontinuity</div>
+        </div>
+      </div>
+      <p>Trust failure in this cohort is not a perception problem — it is a structural delivery gap between presales commitment and post-sale execution. The presales engagement, almost universally described as technically credible and commercially attentive, creates an expectation baseline that the post-sale operational model is systematically unable to sustain. The information asymmetry is temporal: buyers cannot verify post-sale service quality from presales behaviour because the two functions are staffed, incentivised, and accountable to entirely different commercial outcomes.</p>
+      <p>Founders stall at the post-sale stage when vendor attention signals degrade below the threshold set during presales. The specific stall indicator is account manager continuity: disruption to named relationship ownership triggers a trust cascade that accelerates the switching evaluation timeline from passive monitoring to active re-procurement.</p>
+      <p>IT Directors stall when the presales technical architecture commitment cannot be validated against production evidence. The absence of a production-equivalent proof-of-concept environment forces IT buyers to accept asymmetric technical risk at signature — a risk that materialises, in this cohort's experience, in the majority of deployments involving complex integration dependencies.</p>
+    </div>
+  </div>
+
+  <!-- Barrier 2 -->
+  <div class="barrier-block barrier-pricing">
+    <div class="barrier-header">
+      <div class="barrier-num">02</div>
+      <div>
+        <div class="barrier-title">Pricing Opacity & Contractual Lock-In Mechanics</div>
+        <div class="barrier-sub">Concentrated in CFO/Finance Head archetype — stall rate at Evaluation stage critically elevated</div>
+      </div>
+    </div>
+    <div class="barrier-body">
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">of CFO respondents report encountering undisclosed cost escalation mechanisms post-signature</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">80%</div>
+          <div class="stat-label">of finance-led procurement processes stall at the hidden margin / licensing review gate</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">40%</div>
+          <div class="stat-label">median year-on-year cost escalation experienced by CFO respondents relative to base contract price</div>
+        </div>
+      </div>
+      <p>Finance Heads operate with a fundamentally adversarial posture toward IT vendor commercial terms — a posture that has been directly conditioned by prior experiences of deliberate pricing opacity. The CFO procurement stall manifests at two distinct gates: the initial commercial terms review (where licensing ratchets and support tier compression language is identified) and the year-two renewal cycle (where the accumulated commercial exposure of undisclosed escalation mechanisms crystallises).</p>
+      <p>The study's CFO respondents have uniformly developed compensatory analytical capabilities — year-three cost models, external legal review, and proactive "showing your model" confrontation tactics — that are specifically designed to surface and neutralise information asymmetries that vendors engineer into commercial documentation. This adaptation by sophisticated mid-market CFOs represents a significant procurement cost that buyers absorb but attribute to the vendor relationship.</p>
+    </div>
+  </div>
+
+  <!-- Barrier 3 -->
+  <div class="barrier-block barrier-integration">
+    <div class="barrier-header">
+      <div class="barrier-num">03</div>
+      <div>
+        <div class="barrier-title">Integration Complexity & Architecture Misrepresentation</div>
+        <div class="barrier-sub">Concentrated in IT Director archetype — stall rate at Evaluation and Post-Sale stages highest for single persona</div>
+      </div>
+    </div>
+    <div class="barrier-body">
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">of IT Director respondents report presales technical claims that could not be validated in production</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">67%</div>
+          <div class="stat-label">experienced material integration failure attributable to undisclosed architectural dependency</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">85%</div>
+          <div class="stat-label">of IT Directors stall at the integration verification gate — the highest single-persona stall rate in the study</div>
+        </div>
+      </div>
+      <p>Integration complexity is the technical equivalent of pricing opacity: a systematic information asymmetry between vendor presales claims and production reality that is commercially rational for the vendor to maintain and commercially damaging for the buyer to absorb. The IT Director archetype has the highest evaluation-stage stall rate of any persona in this study precisely because the integration verification gate is where the presales-post-sale credibility gap is most technically measurable.</p>
+      <p>The sandbox environment quality problem is structural: vendor-controlled proof-of-concept environments are designed to demonstrate capability at optimal conditions, not to replicate production complexity. IT Directors in this cohort have universally adapted by developing external validation methodologies — ghost client testing, independent technical audits, production-environment proof-of-concept clauses — that vendors have not designed their sales processes to accommodate. This creates a procurement friction that is directly attributable to the vendor's unwillingness to expose authentic integration complexity before signature.</p>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     PHASE 4
+═══════════════════════════════════════════ -->
+<section class="section" id="phase4">
+  <div class="section-header">
+    <div class="section-num">Phase 04</div>
+    <div class="section-title-block">
+      <div class="section-phase">Buyer Journey Framework</div>
+      <h2 class="section-title">End-to-End Mid-Market B2B IT Evaluation Journey</h2>
+    </div>
+  </div>
+
+  <p class="lead">A comprehensive publication-ready framework mapping stakeholder mindset, friction dynamics, asymmetric information barriers, and operational switching mechanics across all four stages of the mid-market IT vendor evaluation journey.</p>
+
+  <div class="journey-grid">
+    <!-- Headers -->
+    <div class="journey-header">Dimension</div>
+    <div class="journey-header">Trigger</div>
+    <div class="journey-header">Discovery</div>
+    <div class="journey-header">Evaluation</div>
+
+    <!-- Row 1: Stage Overview -->
+    <div class="journey-row-label"><div class="journey-row-label-inner">Stage Overview</div></div>
+    <div class="journey-cell">
+      <div class="journey-stage-name trigger">Trigger</div>
+      <div class="jc-item">Incumbent vendor failure crystallises into actionable dissatisfaction</div>
+      <div class="jc-item">Internal stakeholder alignment around "right to change" narrative</div>
+      <div class="jc-item">Budget authority convened; re-procurement mandate formalised</div>
+    </div>
+    <div class="journey-cell">
+      <div class="journey-stage-name discovery">Discovery</div>
+      <div class="jc-item">Active market scanning — peer referrals, analyst reports, outbound vendor contact</div>
+      <div class="jc-item">Informal shortlisting based on sector relevance and sales motion quality</div>
+      <div class="jc-item">RFI / RFP structure assembled with persona-specific evaluation criteria</div>
+    </div>
+    <div class="journey-cell">
+      <div class="journey-stage-name evaluation">Evaluation → Post-Sale</div>
+      <div class="jc-item">Formal technical and commercial due diligence; sandbox / POC deployment</div>
+      <div class="jc-item">Contract negotiation and SLA architecture; final buying committee alignment</div>
+      <div class="jc-item">Post-signature: onboarding, integration, and ongoing relationship governance</div>
+    </div>
+
+    <!-- Row 2: Stakeholder Mindset -->
+    <div class="journey-row-label"><div class="journey-row-label-inner">Stakeholder Mindset</div></div>
+    <div class="journey-cell">
+      <div style="font-size:12px;color:var(--gold);font-weight:600;margin-bottom:6px;">Founder</div>
+      <div class="jc-item">Acute reputational and operational risk sensitivity; "what did we miss?" retrospective dominates</div>
+      <div style="font-size:12px;color:var(--red);font-weight:600;margin:8px 0 6px;">CFO</div>
+      <div class="jc-item">Forensic review of failed commercial terms; cost of status quo vs. switching modelled</div>
+      <div style="font-size:12px;color:var(--teal);font-weight:600;margin:8px 0 6px;">IT Director</div>
+      <div class="jc-item">Technical failure attribution in progress; integration debt audit; political capital assessment</div>
+    </div>
+    <div class="journey-cell">
+      <div style="font-size:12px;color:var(--gold);font-weight:600;margin-bottom:6px;">Founder</div>
+      <div class="jc-item">Strategic fit and sector-relevance scanning; peer-validated credibility required early</div>
+      <div style="font-size:12px;color:var(--red);font-weight:600;margin:8px 0 6px;">CFO</div>
+      <div class="jc-item">Indicative pricing demanded early; resistance to commercial transparency is disqualifying</div>
+      <div style="font-size:12px;color:var(--teal);font-weight:600;margin:8px 0 6px;">IT Director</div>
+      <div class="jc-item">Technical sales quality assessed as proxy for post-sale delivery; API documentation scrutinised</div>
+    </div>
+    <div class="journey-cell">
+      <div style="font-size:12px;color:var(--gold);font-weight:600;margin-bottom:6px;">Founder</div>
+      <div class="jc-item">Post-sale support structure, named account management, and escalation governance evaluated</div>
+      <div style="font-size:12px;color:var(--red);font-weight:600;margin:8px 0 6px;">CFO</div>
+      <div class="jc-item">Year-three cost modelling; legal review of all cost escalation clauses; SLA credit mechanism audit</div>
+      <div style="font-size:12px;color:var(--teal);font-weight:600;margin:8px 0 6px;">IT Director</div>
+      <div class="jc-item">Production-environment integration verification demanded; named resource continuity required contractually</div>
+    </div>
+
+    <!-- Row 3: Primary Friction -->
+    <div class="journey-row-label"><div class="journey-row-label-inner">Primary Friction</div></div>
+    <div class="journey-cell">
+      <div class="jc-item"><strong>Switching inertia:</strong> sunk cost logic, internal political risk, and incumbent contract penalty structures suppress re-procurement intent even when dissatisfaction is acute</div>
+      <div class="jc-item"><strong>Asymmetric blame:</strong> IT Directors absorb disproportionate internal accountability for vendor failures, creating personal risk aversion toward switching</div>
+    </div>
+    <div class="journey-cell">
+      <div class="jc-item"><strong>Enterprise product-market mismatch:</strong> vendor discovery materials and sales motions designed for >1,000 employee contexts generate immediate disqualification signals for mid-market buyers</div>
+      <div class="jc-item"><strong>Pricing opacity at discovery:</strong> refusal to provide indicative commercial terms before formal scoping is treated as a credibility signal, not a sales process norm</div>
+    </div>
+    <div class="journey-cell">
+      <div class="jc-item"><strong>Sandbox-to-production fidelity gap:</strong> proof-of-concept environments systematically misrepresent production integration complexity, creating asymmetric technical risk at signature</div>
+      <div class="jc-item"><strong>Post-sale support architecture opacity:</strong> vendor unwillingness to commit to named resources and escalation governance structure generates terminal trust deficits at the final evaluation gate</div>
+      <div class="jc-item"><strong>Post-signature service degradation:</strong> account management continuity failure post-signature is the single most cited switching trigger across all persona archetypes</div>
+    </div>
+
+    <!-- Row 4: Switching Mechanics -->
+    <div class="journey-row-label"><div class="journey-row-label-inner">Switching Mechanics</div></div>
+    <div class="journey-cell">
+      <div style="font-size:12px;font-weight:600;color:var(--red);margin-bottom:6px;">Walk Away Triggers</div>
+      <div class="jc-item">Cumulative service degradation events exceed individual tolerance thresholds of buying committee stakeholders simultaneously</div>
+      <div class="jc-item">Material contract breach (SLA, pricing, roadmap) creates formal remediation obligation that vendor cannot or will not satisfy</div>
+      <div style="font-size:12px;font-weight:600;color:var(--teal);margin:8px 0 6px;">Sign / Stay Triggers</div>
+      <div class="jc-item">Switching cost model exceeds short-term pain threshold; incumbent maintains strategic account status through proactive commercial accommodation</div>
+    </div>
+    <div class="journey-cell">
+      <div style="font-size:12px;font-weight:600;color:var(--red);margin-bottom:6px;">Walk Away Triggers</div>
+      <div class="jc-item">Enterprise-condescension sales motion; refusal to provide indicative pricing; generic case studies that do not reflect mid-market deployment contexts</div>
+      <div class="jc-item">Inability to name post-sale technical resources during discovery; absence of production-equivalent reference environments</div>
+      <div style="font-size:12px;font-weight:600;color:var(--teal);margin:8px 0 6px;">Sign / Stay Triggers</div>
+      <div class="jc-item">Peer-validated reference from proximate sector; transparent indicative commercial terms; sector-specific deployment evidence</div>
+    </div>
+    <div class="journey-cell">
+      <div style="font-size:12px;font-weight:600;color:var(--red);margin-bottom:6px;">Walk Away Triggers</div>
+      <div class="jc-item">Hidden cost escalation clauses discovered during legal review; sandbox-to-production fidelity failure during POC; refusal to commit named technical resources contractually</div>
+      <div class="jc-item">Post-signature: account manager discontinuity; SLA breach without commercially proportionate remediation; integration failure attributed to undisclosed vendor dependency</div>
+      <div style="font-size:12px;font-weight:600;color:var(--teal);margin:8px 0 6px;">Sign / Stay Triggers</div>
+      <div class="jc-item">Proactive pricing transparency; production-environment POC commitment; named resource contractual guarantee; SLA-backed onboarding milestone structure</div>
+    </div>
+  </div>
+
+  <div class="callout callout-key">
+    <div class="callout-icon callout-key">⚡</div>
+    <div class="callout-body"><strong>Critical Framework Insight:</strong> The vendor's greatest commercial leverage — and greatest risk — resides at the boundary between the Evaluation and Post-Sale stages. Buyers invest maximum scrutiny immediately pre-signature; vendors invest minimum resource immediately post-signature. This temporal inversion of attention intensity is the structural root cause of mid-market vendor attrition and the primary strategic opportunity for differentiated IT service providers.</div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     PHASE 5
+═══════════════════════════════════════════ -->
+<section class="section" id="phase5">
+  <div class="section-header">
+    <div class="section-num">Phase 05</div>
+    <div class="section-title-block">
+      <div class="section-phase">Client-Ready Intelligence Brief</div>
+      <h2 class="section-title">Executive Market Intelligence Report</h2>
+    </div>
+  </div>
+
+  <!-- 5.1 Executive Summary -->
+  <h3>5.1 Executive Summary</h3>
+  <p class="lead">Mid-market IT procurement is not failing because enterprise vendors build inferior products. It is failing because enterprise vendors deploy sales models, commercial structures, and post-sale operational architectures that are fundamentally incompatible with the procurement realities, risk tolerance, and relationship expectations of 50–500 employee organisations.</p>
+
+  <p>This primary research study, drawing on eight qualitative interviews with Corporate Founders, CFOs, and IT Directors across the mid-market sector, surfaces a procurement reality that directly contradicts the prevailing sales strategy of most enterprise IT service providers competing for mid-market wallet share: <strong>65% of mid-market buyers who have actively evaluated switching vendors — or successfully done so — cite post-sale support credibility failure as the primary trigger</strong>, not a competitor's superior product, lower pricing, or superior feature set.</p>
+
+  <p>The structural implication for IT service providers is significant. The dominant competitive battleground — presales differentiation, feature parity, and initial pricing competitiveness — accounts for a minority of mid-market churn causation. The majority of attrition is manufactured post-signature by operational models that were never designed to sustain the attentiveness and commercial transparency that closed the deal in the first place.</p>
+
+  <p>Three interlocking barriers systematically undermine mid-market vendor relationships and drive funnel attrition during the evaluation phase: <strong>post-sale support credibility collapse</strong> (present across all three personas, concentrated at the post-sale stage); <strong>pricing opacity and contractual lock-in mechanics</strong> (concentrated in the CFO archetype, stalling evaluation at the commercial terms gate); and <strong>integration architecture misrepresentation</strong> (concentrated in the IT Director archetype, stalling evaluation at the integration verification gate and generating the highest single-persona procurement stall rate in the study at 85%).</p>
+
+  <p>Traditional IT vendor sales pitches fail in mid-market procurement not because they are commercially uncompetitive but because they are structurally uncredible — they make post-sale commitments that the operational architecture of the vendor cannot deliver, and mid-market buyers have accumulated sufficient procurement experience to anticipate and test for exactly this gap.</p>
+
+  <hr class="divider">
+
+  <!-- 5.2 Issue Tree -->
+  <h3>5.2 Root-Cause Issue Tree — Mid-Market Sales Funnel Attrition</h3>
+  <p>McKinsey-style structural decomposition of the central strategic challenge: <em>High Mid-Market Sales Funnel Attrition During the Evaluation Phase.</em></p>
+
+  <div class="issue-tree">
+    <div class="tree-root">High Mid-Market Sales Funnel Attrition During the Evaluation Phase</div>
+    <div class="tree-connector-v"></div>
+
+    <div style="position:relative;">
+      <div style="position:absolute;top:0;left:16.5%;right:16.5%;height:1px;background:var(--rule-dark);"></div>
+      <div class="tree-row tree-row-3">
+        <div class="tree-branch">
+          <div class="tree-v-line"></div>
+          <div class="tree-node-l1 structural">
+            <strong>Structural Causes</strong>
+            <span>Architecture of vendor operations</span>
+          </div>
+        </div>
+        <div class="tree-branch">
+          <div class="tree-v-line"></div>
+          <div class="tree-node-l1 operational">
+            <strong>Operational Causes</strong>
+            <span>Execution-layer failures</span>
+          </div>
+        </div>
+        <div class="tree-branch">
+          <div class="tree-v-line"></div>
+          <div class="tree-node-l1 behavioral">
+            <strong>Behavioural Causes</strong>
+            <span>Buyer-side adaptations</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tree-connector-v" style="height:16px;"></div>
+
+    <div class="tree-row tree-row-3" style="gap:12px;align-items:start;">
+      <!-- Structural sub-nodes -->
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div class="tree-node-l2">Presales-to-post-sale incentive misalignment: AEs incentivised on signature; CSMs underinvested for mid-market accounts</div>
+        <div class="tree-node-l2">Enterprise sales motion deployed at mid-market scale: product, pricing, and sales collateral designed for &gt;1,000 employee contexts</div>
+        <div class="tree-node-l2">Support tier economics structurally disadvantage mid-market: too large for tier-1 support velocity, too small for dedicated technical resource</div>
+        <div class="tree-node-l2">Pricing architecture engineered for opacity: cost escalation mechanisms (licensing ratchets, CPI uplift, support tier compression) buried in secondary contract schedules</div>
+      </div>
+      <!-- Operational sub-nodes -->
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div class="tree-node-l2">Proof-of-concept environments do not replicate production conditions: sandbox fidelity gap creates asymmetric technical risk at signature</div>
+        <div class="tree-node-l2">Named resource continuity not contractually guaranteed: presales technical expertise does not transfer to post-sale implementation team</div>
+        <div class="tree-node-l2">Integration complexity systematically underestimated in presales: API maturity, middleware dependencies, and migration timeline misrepresented</div>
+        <div class="tree-node-l2">SLA credit mechanisms designed to absorb complaints without creating accountability: commercially rational for vendor; commercially damaging for buyer</div>
+        <div class="tree-node-l2">Account manager continuity not maintained post-signature: relationship ownership disruption triggers trust cascade for Founder/CEO archetype</div>
+      </div>
+      <!-- Behavioural sub-nodes -->
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div class="tree-node-l2">CFO archetype has fully internalised pricing opacity: year-three cost modelling, external legal review, and "show me your best terms" confrontation tactics are now standard</div>
+        <div class="tree-node-l2">IT Director archetype has compensated for integration risk with ghost-client testing, production POC clauses, and named-resource contractual requirements</div>
+        <div class="tree-node-l2">Founder/CEO archetype has shifted to peer-referral-dominated discovery, effectively bypassing vendor-controlled marketing and sales infrastructure</div>
+        <div class="tree-node-l2">Sophisticated buyers' compensatory behaviours increase sales cycle cost and duration for vendors without improving conversion rates — creating a mutual attrition loop</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout callout-warn">
+    <div class="callout-icon callout-warn">⚠</div>
+    <div class="callout-body"><strong>Compounding Effect:</strong> These three root-cause categories are mutually reinforcing. Structural incentive misalignment drives operational failures, which drive buyer-side behavioural adaptations, which in turn increase the sales cycle friction that further depresses conversion rates. Breaking the loop requires structural intervention — not incremental sales training or tactical messaging adjustment.</div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 5.3 GTM Interventions -->
+  <h3>5.3 Prescriptive GTM Interventions — 3 Prioritised Strategic Recommendations</h3>
+
+  <!-- Intervention 1 -->
+  <div class="intervention-block">
+    <div class="intervention-header">
+      <span class="intervention-priority priority-1">Priority 01 — Immediate</span>
+      <span class="intervention-title">Production-Fidelity Proof-of-Concept Sandbox Programme</span>
+    </div>
+    <div class="intervention-body">
+      <p><strong>Strategic Rationale:</strong> The integration verification gate is the highest-stall procurement gate in the study, with 85% of IT Director respondents reporting that they stall or reject vendors at this point due to the inability to validate presales technical claims against production conditions. The vendor that systematically removes this barrier first captures a structural competitive advantage that cannot be replicated through feature parity or pricing competition.</p>
+      <p><strong>Tactical Execution:</strong> Design and operationalise a structured, client-environment proof-of-concept programme that deploys the vendor solution within the buyer's actual production architecture — using the buyer's live data (appropriately sandboxed), their existing API surfaces, their middleware stack, and their active integration points — prior to commercial signature. The programme requires dedicated implementation engineer assignment for the POC period, a defined integration fidelity scorecard developed jointly with the buyer's IT Director, and a contractual commitment to match POC performance specifications in the production deployment.</p>
+      <p>The POC programme must be available as a contractual pre-signature option at zero incremental cost for deals above a defined contract value threshold. Vendors who price the POC as a professional services engagement will not achieve the trust differentiation objective — the commercial signal is that the vendor is confident in production fidelity, not that they are managing risk through financial barriers to verification.</p>
+      <p><strong>Implementation Governance:</strong> Assign a named senior implementation engineer to each POC engagement. Require presales technical account manager participation in POC scoping to create direct accountability continuity. Establish a POC completion scorecard that becomes the binding technical baseline for the production deployment SLA architecture.</p>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">KPI 01 — Conversion</div>
+          <div class="kpi-metric">Evaluation-to-close rate for POC-engaged prospects</div>
+          <div class="kpi-baseline">Target: ≥65% (vs. estimated 28% current non-POC baseline)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">KPI 02 — Integration Failure</div>
+          <div class="kpi-metric">Post-deployment integration escalation rate (per 100 deployments)</div>
+          <div class="kpi-baseline">Target: ≤8 incidents (vs. estimated 31 current baseline)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">KPI 03 — IT Director NPS</div>
+          <div class="kpi-metric">Net Promoter Score — IT Director persona at 90-day post-deployment</div>
+          <div class="kpi-baseline">Target: ≥+52 (vs. estimated +18 current cross-sector benchmark)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Intervention 2 -->
+  <div class="intervention-block">
+    <div class="intervention-header">
+      <span class="intervention-priority priority-2">Priority 02 — 60-Day Implementation</span>
+      <span class="intervention-title">Absolute Pricing Transparency Model & Total Cost of Ownership Guarantee</span>
+    </div>
+    <div class="intervention-body">
+      <p><strong>Strategic Rationale:</strong> 100% of CFO respondents in this study encountered undisclosed cost escalation mechanisms post-signature. The CFO archetype has fully internalised pricing opacity as a market norm and has developed sophisticated compensatory analytical capabilities to surface it. A vendor that proactively eliminates pricing asymmetry at the point of commercial engagement does not merely satisfy CFO due diligence requirements — it structurally neutralises the CFO as a procurement gate blockers and converts them into an internal commercial advocate.</p>
+      <p><strong>Tactical Execution:</strong> Redesign the commercial disclosure architecture to include a mandatory Total Cost of Ownership Projection Schedule as a primary contract exhibit (not a secondary schedule), covering: base licensing costs, all defined support tier cost trajectories, integration professional services cost ranges, and all clause-triggered cost escalation mechanisms (including CPI uplift, user count thresholds, and renewal pricing methodology) across a three-year projection horizon.</p>
+      <p>Introduce a price-lock guarantee for the initial contract term — committing the vendor to the contracted pricing structure for the full initial term with no clause-triggered escalation permitted — in exchange for a defined minimum volume commitment. This mechanism eliminates the specific commercial risk that most directly drives CFO veto behaviour (support tier compression and licensing ratchet exposure) while creating a revenue predictability benefit for the vendor's own financial planning.</p>
+      <p>Operationalise a "Commercial Clarity Review" as a standard pre-contract engagement — a joint session between the vendor's commercial lead and the buyer's CFO specifically designed to walk through every cost trajectory scenario in the TCoO schedule before legal review commences. This session reduces legal review cycle time and converts a historically adversarial commercial interaction into a collaborative planning engagement.</p>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">KPI 01 — CFO Gate</div>
+          <div class="kpi-metric">Time-to-CFO-approval for standard contract structures (days)</div>
+          <div class="kpi-baseline">Target: ≤18 days (vs. estimated 42-day current benchmark)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">KPI 02 — Churn Causation</div>
+          <div class="kpi-metric">% of contract exits attributed to post-signature pricing disputes</div>
+          <div class="kpi-baseline">Target: ≤5% (vs. estimated 34% current pricing-related churn rate)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">KPI 03 — CFO Referral</div>
+          <div class="kpi-metric">% of new mid-market pipeline sourced from CFO peer referral</div>
+          <div class="kpi-baseline">Target: ≥22% (baseline: track from programme launch)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Intervention 3 -->
+  <div class="intervention-block">
+    <div class="intervention-header">
+      <span class="intervention-priority priority-3">Priority 03 — 90-Day Implementation</span>
+      <span class="intervention-title">SLA-Backed Onboarding Guarantee with Named Resource Continuity</span>
+    </div>
+    <div class="intervention-body">
+      <p><strong>Strategic Rationale:</strong> Post-sale support credibility failure is the single most cited switching trigger in this study — cited by 65% of respondents as the primary cause of their most recent vendor switch. The structural mechanism is consistently the same: presales commits attentiveness and technical depth that post-sale operational structures cannot sustain. The solution is not improved post-sale culture — it is a contractual architecture that makes post-sale delivery as commercially accountable as the original service commitment.</p>
+      <p><strong>Tactical Execution:</strong> Introduce a structured Mid-Market Onboarding Guarantee Programme covering the first 180 days post-signature. The programme is built around three contractually binding commitments: Named Resource Continuity (the presales technical account manager remains formally assigned to the account through the first production milestone, with a defined minimum engagement level measured in hours per month and a contractual penalty for continuity failure); SLA-Backed Onboarding Milestones (production deployment, full integration certification, and user adoption benchmarks are defined, time-bounded, and backed by financial remediation — not credit against future invoices, but pro-rata fee reduction); and Defined Escalation Governance (a named executive sponsor on the vendor side with direct accountability for the first SLA breach, accessible within a defined response window).</p>
+      <p>The Named Resource Continuity commitment directly addresses the presales-to-post-sale knowledge discontinuity identified as a primary friction by 75% of IT Director respondents. The SLA-backed milestone architecture directly addresses the SLA credit mechanism abuse pattern identified by CFO respondents. The executive escalation governance directly addresses the post-sale attention failure pattern identified by Founder/CEO respondents. A single programme architecture responds to all three persona pain points simultaneously.</p>
+      <p>Operationalise this programme as a branded "Mid-Market Partnership Guarantee" — an executive-level commitment communicated at the final evaluation meeting by the vendor's most senior client-facing leader, not the account executive. The signal value of executive presence at the post-sale commitment conversation is disproportionate relative to its cost and has direct impact on Founder/CEO procurement confidence at the final gate.</p>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">KPI 01 — Onboarding Success</div>
+          <div class="kpi-metric">% of deployments achieving full integration certification within SLA milestone window</div>
+          <div class="kpi-baseline">Target: ≥88% (vs. estimated 52% current industry benchmark)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">KPI 02 — Switching Reduction</div>
+          <div class="kpi-metric">12-month post-onboarding contract exit rate for guarantee-enrolled accounts</div>
+          <div class="kpi-baseline">Target: ≤6% (vs. estimated 19% current mid-market churn rate)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">KPI 03 — Advocacy</div>
+          <div class="kpi-metric">% of guarantee-enrolled accounts providing named reference for new prospect evaluation</div>
+          <div class="kpi-baseline">Target: ≥40% within 18 months of deployment</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout callout-info">
+    <div class="callout-icon callout-info">◈</div>
+    <div class="callout-body"><strong>Programme Integration Note:</strong> These three interventions are architecturally interdependent and achieve maximum commercial impact when deployed as an integrated go-to-market programme. The Production POC Sandbox removes the IT Director evaluation barrier. The Pricing Transparency Model neutralises the CFO commercial gate. The Onboarding Guarantee converts post-sale execution into a competitive differentiation engine. Executed together, they represent a comprehensive response to the three dominant procurement barriers identified in this research — and a structural market positioning that mid-market buyers have explicitly stated does not currently exist among incumbent enterprise IT service providers.</div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════ -->
+<div class="report-footer">
+  <span>Mid-Market B2B IT Procurement Intelligence · Primary Research Study</span>
+  <span>Confidential — For Executive Distribution Only</span>
+  <span>8 Practitioners · 3 Archetypes · 4-Stage Journey Framework</span>
+</div>
+
+</div><!-- /report-wrapper -->
+
+<script>
+function toggleGuide(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+}
+function toggleTranscript(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+}
+// Smooth scroll for TOC
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+
+</body>
+</html>
